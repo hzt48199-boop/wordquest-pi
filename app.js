@@ -8,6 +8,12 @@
   // 开发/演示用沙盒（Test-Pi，不花真 Pi）。应用在开发者控制台注册、拿到
   // Server API Key 并完成生产验证后，把这里改成 false 再做一次真实小额支付实测。
   var PI_SANDBOX = true;
+
+  // 支付后端（Modal 部署；GitHub Pages 本身没有后端，相对路径会 404）。
+  // 本地开发（tools/test-server.mjs）时保持空字符串，走本地 mock。
+  var API_BASE = window.location.hostname.indexOf('github.io') !== -1
+    ? 'https://charityboxcbox--wordquest-pi-payments-serve.us-east.modal.run'
+    : '';
   var STORE_KEY = 'ajdc_progress_v2';
 
   var PACKS = [
@@ -148,7 +154,7 @@
   // ---------- 后端调用 ----------
   async function api(path, body) {
     try {
-      var r = await fetch(path, {
+      var r = await fetch(API_BASE + path, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body || {})

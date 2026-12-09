@@ -56,6 +56,14 @@ so the shop shows a clear "backend not configured" message instead of
 charging anything; deploy this same repo to Vercel and set `PI_API_KEY` to
 enable real (sandbox) payments.
 
+**Live backend (2026-12-09, Testnet):** the same approve/complete logic is
+deployed on Modal as `wordquest-pi-payments`
+(`https://charityboxcbox--wordquest-pi-payments-serve.us-east.modal.run`,
+code in `../pi-payments-backend/app.py`, key in Modal secret `pi-api-key`).
+`app.js` points its `/api/payments/*` calls at that URL when served from
+`github.io`, so Pi Browser Test-Pi payments work end to end on the live site.
+Local dev (`tools/test-server.mjs`) still uses its mock backend.
+
 ## Local verification
 
 ```
