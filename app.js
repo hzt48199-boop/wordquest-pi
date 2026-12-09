@@ -28,6 +28,7 @@
   var piReady = false;
   var piUser = null;
   var accessToken = null;
+  var paymentsScope = false;
 
   var $ = function (id) { return document.getElementById(id); };
   var loginBtn = $('loginBtn'), shopBtn = $('shopBtn'), userLabel = $('userLabel');
@@ -85,8 +86,20 @@
       return;
     }
     loginBtn.disabled = true;
+    toast('已点登录，正在唤起 Pi 授权…');
+    var settled = false;
+    var timer = setTimeout(function () {
+      if (!settled) {
+        loginBtn.disabled = false;
+        toast('Pi 15 秒没回应：授权窗口没弹出来。沙盒模式下常见，刷新页面再点一次，或稍后主网再验证。', 6000);
+      }
+    }, 15000);
     try {
-      var auth = await window.Pi.authenticate(['username', 'payments'], onIncompletePaymentFound);
+      // 先只请求 username：沙盒下 payments 作用域可能卡住授权；
+      // 买东西时再升级要 payments 作用域。
+      var auth = await window.Pi.authenticate(['username'], onIncompletePaymentFound);
+      settled = true;
+      clearTimeout(timer);
       piUser = auth.user;
       accessToken = auth.accessToken;
       // 进度按 uid 分键：首次登录把游客进度拷过去，之后直接读写该 uid 的存档
@@ -113,6 +126,8 @@
       loginBtn.disabled = false;
       toast('登录成功：@' + piUser.username + '。进度已切换到你的 Pi 账号存档。');
     } catch (e) {
+      settled = true;
+      clearTimeout(timer);
       loginBtn.disabled = false;
       toast('登录失败：' + (e && e.message ? e.message : '用户取消或网络异常') + '。可继续游客试玩。');
     }
@@ -125,6 +140,7 @@
     } catch (e) {}
     piUser = null;
     accessToken = null;
+    paymentsScope = false;
     window.__storeKey = STORE_KEY;
     var g = game();
     if (g) {
@@ -195,6 +211,18 @@
     if (!piUser) {
       shopMsg('请先点“用 Pi 登录”，登录成功后再购买。');
       return;
+    }
+    if (!paymentsScope) {
+      shopMsg('正在向 Pi 要支付授权…');
+      try {
+        var auth2 = await window.Pi.authenticate(['username', 'payments'], onIncompletePaymentFound);
+        piUser = auth2.user;
+        accessToken = auth2.accessToken;
+        paymentsScope = true;
+      } catch (e) {
+        shopMsg('支付授权失败：' + (e && e.message ? e.message : '用户取消或网络异常'));
+        return;
+      }
     }
     shopMsg('正在发起支付（' + pack.amount + ' Pi，沙盒 Test-Pi）…');
     try {
