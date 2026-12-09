@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- WordQuest logo: open book + star. Green/amber only; no Pi trademark elements. -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#14532d"/>
+  <path d="M32 14 C27 10 19 10 14 13 L14 47 C19 44 27 44 32 48 C37 44 45 44 50 47 L50 13 C45 10 37 10 32 14 Z" fill="#fffbeb"/>
+  <path d="M32 14 L32 48" stroke="#14532d" stroke-width="2.5" fill="none"/>
+  <path d="M32 20 L33.8 25.2 L39.2 25.4 L35.2 28.9 L36.6 34.2 L32 31.3 L27.4 34.2 L28.8 28.9 L24.8 25.4 L30.2 25.2 Z" fill="#f59e0b"/>
+  <path d="M18 38 C22 36.5 26 36.5 29 38 M35 38 C38 36.5 42 36.5 46 38" stroke="#14532d" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

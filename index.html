@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>WordQuest — Learn English Words Daily</title>
+<meta name="description" content="WordQuest: learn English words by clearing levels. 4 word banks, 2,000 words, 50 levels each. Sign in with Pi to save progress, unlock word packs with Pi.">
+<!-- PiNet / 分享卡片 -->
+<meta property="og:title" content="WordQuest — Learn English Words Daily">
+<meta property="og:description" content="每天闯关背单词：4 套词库 2000 词，答对赚金币，Pi 登录记进度，Pi 支付解锁词库包。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="previews/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WordQuest — Learn English Words Daily">
+<meta name="twitter:description" content="每天闯关背单词：4 套词库 2000 词，答对赚金币，Pi 登录记进度，Pi 支付解锁词库包。">
+<meta name="twitter:image" content="previews/og-image.png">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<script>
+  // Pi 登录后按 uid 分键存进度（须在 game.js 加载前决定，见 app.js 的登录流程）
+  (function () {
+    try {
+      var uid = window.localStorage.getItem('wq_pi_uid');
+      if (uid) window.__storeKey = 'ajdc_progress_v2:' + uid;
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<div id="shell">
+  <header id="piBar">
+    <div class="brand"><img src="logo.svg" alt="WordQuest logo" class="logo"><span>WordQuest</span></div>
+    <div class="pi-actions">
+      <span id="userLabel" class="user-label">游客试玩</span>
+      <button id="shopBtn" class="mini-btn" type="button">🛍️ 解锁</button>
+      <button id="loginBtn" class="mini-btn primary" type="button">用 Pi 登录</button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <footer id="footBar">
+    <span id="guestHint">游客模式：第 1 关免费试玩 · 登录后进度按 Pi 账号保存</span>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- 商店弹窗 -->
+<div id="shopModal" class="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>解锁词库包</h2>
+      <button id="shopClose" class="x-btn" type="button" aria-label="关闭">✕</button>
+    </div>
+    <p class="modal-sub">只收 Pi，不收法币。日常生活前 10 关免费，其余每套词库第 1 关免费试玩。</p>
+    <div id="packList"></div>
+    <div id="shopStatus" class="shop-status"></div>
+  </div>
+</div>
+
+<div id="domToast" class="dom-toast" hidden></div>
+
+<script src="wx-shim.js"></script>
+<script src="banks.js"></script>
+<script src="game.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
